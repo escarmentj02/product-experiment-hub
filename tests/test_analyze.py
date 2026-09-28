@@ -6,3 +6,11 @@ class AnalysisTests(unittest.TestCase):
     def test_reports_positive_lift(self):
         result = analyze(100, 1000, 120, 1000)
         self.assertGreater(result["relative_lift"], 0)
+
+    def test_rejects_invalid_visitor_counts(self):
+        with self.assertRaisesRegex(ValueError, "visitor counts must be positive"):
+            analyze(0, 0, 1, 10)
+
+    def test_rejects_conversions_above_visitors(self):
+        with self.assertRaisesRegex(ValueError, "conversions must be between"):
+            analyze(11, 10, 1, 10)

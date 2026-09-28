@@ -3,6 +3,10 @@ import math
 
 
 def analyze(control_conversions, control_visitors, treatment_conversions, treatment_visitors):
+    if control_visitors <= 0 or treatment_visitors <= 0:
+        raise ValueError("visitor counts must be positive")
+    if not 0 <= control_conversions <= control_visitors or not 0 <= treatment_conversions <= treatment_visitors:
+        raise ValueError("conversions must be between zero and visitor count")
     p1 = control_conversions / control_visitors
     p2 = treatment_conversions / treatment_visitors
     pooled = (control_conversions + treatment_conversions) / (control_visitors + treatment_visitors)
