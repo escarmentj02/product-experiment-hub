@@ -7,6 +7,8 @@ def analyze(control_conversions, control_visitors, treatment_conversions, treatm
         raise ValueError("visitor counts must be positive")
     if not 0 <= control_conversions <= control_visitors or not 0 <= treatment_conversions <= treatment_visitors:
         raise ValueError("conversions must be between zero and visitor count")
+    if control_conversions == 0:
+        raise ValueError("control conversions must be positive for relative lift")
     p1 = control_conversions / control_visitors
     p2 = treatment_conversions / treatment_visitors
     pooled = (control_conversions + treatment_conversions) / (control_visitors + treatment_visitors)

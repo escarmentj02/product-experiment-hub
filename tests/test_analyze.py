@@ -14,3 +14,7 @@ class AnalysisTests(unittest.TestCase):
     def test_rejects_conversions_above_visitors(self):
         with self.assertRaisesRegex(ValueError, "conversions must be between"):
             analyze(11, 10, 1, 10)
+
+    def test_rejects_zero_control_conversions(self):
+        with self.assertRaisesRegex(ValueError, "control conversions must be positive"):
+            analyze(0, 10, 1, 10)
