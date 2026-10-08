@@ -3,6 +3,9 @@ import math
 
 
 def analyze(control_conversions, control_visitors, treatment_conversions, treatment_visitors):
+    values = (control_conversions, control_visitors, treatment_conversions, treatment_visitors)
+    if not all(isinstance(value, int) for value in values):
+        raise ValueError("conversion and visitor counts must be integers")
     if control_visitors <= 0 or treatment_visitors <= 0:
         raise ValueError("visitor counts must be positive")
     if not 0 <= control_conversions <= control_visitors or not 0 <= treatment_conversions <= treatment_visitors:

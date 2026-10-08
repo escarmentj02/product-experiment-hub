@@ -18,3 +18,7 @@ class AnalysisTests(unittest.TestCase):
     def test_rejects_zero_control_conversions(self):
         with self.assertRaisesRegex(ValueError, "control conversions must be positive"):
             analyze(0, 10, 1, 10)
+
+    def test_rejects_non_integer_counts(self):
+        with self.assertRaisesRegex(ValueError, "counts must be integers"):
+            analyze(1.5, 10, 2, 10)
