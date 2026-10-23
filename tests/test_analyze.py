@@ -22,3 +22,7 @@ class AnalysisTests(unittest.TestCase):
     def test_rejects_non_integer_counts(self):
         with self.assertRaisesRegex(ValueError, "counts must be integers"):
             analyze(1.5, 10, 2, 10)
+
+    def test_rejects_boolean_counts(self):
+        with self.assertRaisesRegex(ValueError, "counts must be integers"):
+            analyze(True, 10, 2, 10)
