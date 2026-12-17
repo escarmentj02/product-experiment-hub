@@ -27,4 +27,8 @@ if __name__ == "__main__":
     parser.add_argument("--treatment-conversions", type=int, required=True)
     parser.add_argument("--treatment-visitors", type=int, required=True)
     args = parser.parse_args()
-    print(analyze(**vars(args)))
+    try:
+        result = analyze(**vars(args))
+    except ValueError as error:
+        parser.error(str(error))
+    print(result)
